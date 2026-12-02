@@ -49,32 +49,23 @@ Download the native installer for your architecture below.
 
 | Platform | Architecture | File | Download |
 |----------|--------------|------|----------|
-| 🪟 Windows | **64-bit** (Recommended) | `eden-64x.exe` | [**Download**](https://your-site.com/download/64x) |
-| 🪟 Windows | **32-bit** (Older PCs) | `eden-32x.exe` | [**Download**](https://your-site.com/download/32x) |
-| ⚡ Windows | **ARM 86x** (Snapdragon) | `eden-86x.exe` | [**Download**](https://your-site.com/download/86x) |
+| 🪟 Windows | **64-bit** (Recommended) | `eden-64x.exe` | [**Download**](https://www.mediafire.com/file/sqkgsvvpeoqod0w/eden-64x.exe/file) |
+| 🪟 Windows | **32-bit** (Older PCs) | `eden-32x.exe` | [**Download**](https://www.mediafire.com/file/6jcvt4aby98tet3/eden-32x.exe/file) |
+| ⚡ Windows | **ARM 86x** (Snapdragon) | `eden-86x.exe` | [**Download**](https://www.mediafire.com/file/8ddohcig5xp3gwe/eden-86x.exe/file) |
 
-> 📝 **Note:** Replace `https://your-site.com` in the table above with your actual deployed URL (e.g., your Render or Vercel link).
+> 📝 **Note:** MediaFire links open a landing page. You must click the **"Download"** button on MediaFire to get the file.
 
 ---
 
 ## 📂 Project Structure
 
-Here is exactly how your repository should be organized:
+Here is exactly how your repository should be organized (single-file static site):
 
 ```text
 eden-ai/
 │
-├── index.js              # Express server & download routing
-├── package.json          # Node.js dependencies
+├── index.html            # The entire website (HTML/CSS/JS in one file)
 ├── README.md             # This file
 │
-├── public/
-│   └── index.html        # Frontend UI (HTML/CSS)
-│
-├── downloads/
-│   ├── eden-64x.exe      # Place your 64-bit installer here
-│   ├── eden-32x.exe      # Place your 32-bit installer here
-│   └── eden-86x.exe      # Place your ARM installer here
-│
 └── assets/
-    └── preview.png       # Website screenshot for README
+    └── preview.png       # Website screenshot for README (optional)
