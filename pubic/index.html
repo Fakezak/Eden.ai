@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>grop.ai - Download</title>
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-main: #F9F6F0;
+            --bg-sidebar: #F2EFE9;
+            --text-main: #2D2A26;
+            --text-muted: #7A7671;
+            --accent-orange: #C05A3E;
+            --border-color: #E5E0D8;
+            --card-bg: #FFFFFF;
+            --hover-bg: #EBE7DF;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            padding-left: 8px;
+        }
+
+        .logo-icon { margin-right: 8px; font-size: 20px; }
+
+        .new-conversation-btn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 14px;
+            color: var(--text-main);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .new-conversation-btn:hover { background-color: var(--hover-bg); }
+
+        .recent-section { margin-top: 32px; flex-grow: 1; }
+
+        .recent-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 12px;
+            padding-left: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .recent-item {
+            padding: 10px 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .recent-item:hover { background-color: var(--hover-bg); color: var(--text-main); }
+
+        /* --- MAIN CONTENT AREA --- */
+        .main-content { flex-grow: 1; display: flex; flex-direction: column; position: relative; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-bottom: 1px solid transparent;
+        }
+
+        .model-selector { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--text-main); }
+        .top-right-actions { display: flex; align-items: center; gap: 16px; }
+        .api-key-status { display: flex; align-items: center; gap: 6px; }
+        .status-dot { width: 6px; height: 6px; background-color: #7B9E7B; border-radius: 50%; }
+
+        .setup-btn {
+            border: 1px solid var(--border-color);
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Center Content */
+        .hero-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+            margin-top: -60px; 
+        }
+
+        .badge {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-title {
+            font-size: 64px;
+            line-height: 1.1;
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: -1.5px;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        .hero-title span { font-family: var(--font-serif); font-style: italic; color: var(--accent-orange); font-weight: 400; }
+
+        .subtitle { font-size: 16px; color: var(--text-muted); text-align: center; margin-bottom: 40px; line-height: 1.5; }
+
+        /* --- DOWNLOAD SECTION --- */
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 24px;
+        }
+
+        .download-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .download-card:hover { border-color: #d0c8bc; box-shadow: 0 4px 12px rgba(0,0,0,0.03); transform: translateY(-2px); }
+
+        .icon-box {
+            width: 32px; height: 32px; background-color: var(--bg-sidebar);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;
+        }
+
+        .download-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+        .download-card h3 span { color: var(--text-muted); font-size: 16px; }
+        .download-card p { font-size: 12px; color: var(--text-muted); }
+
+        .main-download-btn {
+            background-color: var(--text-main);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+            margin-bottom: 12px;
+            text-decoration: none;
+        }
+
+        .main-download-btn:hover { background-color: #1a1816; }
+
+        .security-note { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-bottom: 24px; }
+
+        /* Bottom Bar */
+        .bottom-bar {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background-color: #F5ECD3; color: #6B5D3F; font-size: 12px;
+            padding: 10px 24px; display: flex; align-items: center; gap: 8px;
+            border-top: 1px solid #E8DDBF;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            .hero-title { font-size: 48px; }
+            .download-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <span class="logo-icon">≡</span> grop.ai
+        </div>
+        
+        <button class="new-conversation-btn">
+            <span>✎ New conversation</span>
+            <span style="font-size: 11px;">⌘ K</span>
+        </button>
+
+        <div class="recent-section">
+            <div class="recent-title">Recent</div>
+            <a href="/download" class="recent-item">💬 Download for Windows</a>
+            <div class="recent-item">💬 What is grop.ai?</div>
+            <div class="recent-item">💬 System requirements</div>
+            <div class="recent-item">💬 Installation guide</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- Top Header -->
+        <div class="top-bar">
+            <div class="model-selector">
+                ✨ grop-1.0-pro <span>⌄</span>
+            </div>
+            <div class="top-right-actions">
+                <div class="api-key-status">
+                    <div class="status-dot"></div> Servers Online
+                </div>
+                <a href="#" class="setup-btn">↗ Support</a>
+            </div>
+        </div>
+
+        <!-- Center Hero Section -->
+        <div class="hero-container">
+            <div class="badge">✨ A QUIETER WAY TO THINK</div>
+            
+            <h1 class="hero-title">
+                A clear space<br>
+                for your next <span>thought.</span>
+            </h1>
+            
+            <p class="subtitle">
+                grop.ai is now available as a native desktop app.<br>
+                Experience local processing, faster speeds, and offline capabilities.
+            </p>
+
+            <!-- Download Section -->
+            <!-- These links now hit the Express backend routes (/download/64x, etc.) -->
+            <div class="download-grid">
+                <!-- Windows 64x -->
+                <a href="/download/64x" class="download-card">
+                    <div class="icon-box">🪟</div>
+                    <div>
+                        <h3>Windows 64x <span>↓</span></h3>
+                        <p>Recommended for modern PCs</p>
+                    </div>
+                </a>
+
+                <!-- Windows 32x -->
+                <a href="/download/32x" class="download-card">
+                    <div class="icon-box">🪟</div>
+                    <div>
+                        <h3>Windows 32x <span>↓</span></h3>
+                        <p>For older hardware</p>
+                    </div>
+                </a>
+
+                <!-- Windows ARM 86x -->
+                <a href="/download/86x" class="download-card">
+                    <div class="icon-box">⚡</div>
+                    <div>
+                        <h3>Windows 86x <span>↓</span></h3>
+                        <p>Optimized for ARM chips</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Main CTA (Hits the default /download route) -->
+            <a href="/download" class="main-download-btn">
+                ⬇ Download for Windows
+            </a>
+
+            <div class="security-note">
+                🛡️ Your data stays on your device. No API key required for desktop app.
+            </div>
+
+        </div>
+
+        <!-- Bottom Notification Bar -->
+        <div class="bottom-bar">
+            <span>💻</span> <strong>Desktop App:</strong> Version 1.0.4 is now available. Includes offline mode and local context window.
+            <span style="margin-left: auto; cursor: pointer;">✕</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
