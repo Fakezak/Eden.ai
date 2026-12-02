@@ -5,435 +5,428 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eden ai - Download</title>
     <style>
-        /* --- CSS VARIABLES (Matching the image colors) --- */
+        /* --- EDEN AI (ORIGINAL WARM) THEME VARIABLES --- */
         :root {
-            --bg-main: #F9F6F0;
-            --bg-sidebar: #F2EFE9;
+            --bg-body: #F9F6F0;
+            --bg-soft: #F2EFE9;
+            --bg-card: #FFFFFF;
             --text-main: #2D2A26;
             --text-muted: #7A7671;
+            --text-light: #A09C96;
             --accent-orange: #C05A3E;
+            --accent-orange-hover: #A94A30;
+            --accent-green: #7B9E7B;
             --border-color: #E5E0D8;
-            --card-bg: #FFFFFF;
             --hover-bg: #EBE7DF;
             --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
         }
 
         /* --- GLOBAL RESET --- */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: var(--font-sans);
-            background-color: var(--bg-main);
+            background-color: var(--bg-body);
             color: var(--text-main);
-            display: flex;
-            height: 100vh;
-            overflow: hidden;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* --- SVG ICON UTILITY --- */
+        .svg-icon {
+            width: 1.2em;
+            height: 1.2em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
         }
 
-        /* --- SIDEBAR --- */
-        .sidebar {
-            width: 260px;
-            background-color: var(--bg-sidebar);
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            padding: 16px;
+        /* --- NAVBAR --- */
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(249, 246, 240, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
         }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 24px;
-            padding-left: 8px;
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo-area { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; color: var(--text-main); }
+        .logo-icon { color: var(--accent-orange); }
+        .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+        .nav-links a:hover { color: var(--text-main); }
+        .nav-cta { 
+            background: var(--text-main); color: var(--bg-body); 
+            padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; 
+            transition: 0.2s; 
         }
+        .nav-cta:hover { background: var(--accent-orange); color: white; }
 
-        .logo-icon {
-            margin-right: 8px;
-            font-size: 20px;
-        }
-
-        .new-conversation-btn {
-            background-color: transparent;
+        /* --- HERO SECTION --- */
+        .hero { padding: 100px 0 60px; text-align: center; }
+        .hero-badge { 
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 14px; border-radius: 20px; 
+            background: var(--bg-soft); color: var(--accent-orange); 
+            font-size: 13px; font-weight: 600; margin-bottom: 24px;
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-size: 14px;
-            color: var(--text-main);
-            text-align: left;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
         }
-
-        .new-conversation-btn:hover {
-            background-color: var(--hover-bg);
+        .hero h1 { 
+            font-size: 56px; line-height: 1.1; font-weight: 500; letter-spacing: -2px; 
+            margin-bottom: 20px; color: var(--text-main);
         }
-
-        .recent-section {
-            margin-top: 32px;
-            flex-grow: 1;
+        .hero h1 span {
+            font-family: var(--font-serif); font-style: italic; 
+            color: var(--accent-orange); font-weight: 400;
         }
-
-        .recent-title {
-            font-size: 11px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 12px;
-            padding-left: 8px;
-            letter-spacing: 0.5px;
+        .hero p { font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; }
+        .hero-actions { display: flex; gap: 16px; justify-content: center; }
+        .btn-primary { 
+            background: var(--text-main); color: var(--bg-body); 
+            padding: 14px 28px; border-radius: 8px; font-size: 16px; font-weight: 500; 
+            transition: 0.2s; display: inline-flex; align-items: center; gap: 10px;
         }
-
-        .recent-item {
-            padding: 10px 8px;
-            font-size: 13px;
-            color: var(--text-muted);
-            border-radius: 6px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
+        .btn-primary:hover { background: var(--accent-orange); }
+        .btn-secondary { 
+            background: transparent; border: 1px solid var(--border-color); 
+            padding: 14px 28px; border-radius: 8px; font-size: 16px; font-weight: 500; 
+            transition: 0.2s; color: var(--text-main);
         }
-
-        .recent-item:hover {
-            background-color: var(--hover-bg);
-            color: var(--text-main);
-        }
-
-        /* --- MAIN CONTENT AREA --- */
-        .main-content {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        /* Top Bar */
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 24px;
-            font-size: 13px;
-            color: var(--text-muted);
-            border-bottom: 1px solid transparent;
-        }
-
-        .model-selector {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 500;
-            color: var(--text-main);
-        }
-
-        .top-right-actions {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .api-key-status {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            background-color: #7B9E7B;
-            border-radius: 50%;
-        }
-
-        .setup-btn {
-            border: 1px solid var(--border-color);
-            background: transparent;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* Center Content */
-        .hero-container {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 0 40px;
-            margin-top: -60px; 
-        }
-
-        .badge {
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .hero-title {
-            font-size: 64px;
-            line-height: 1.1;
-            text-align: center;
-            font-weight: 500;
-            letter-spacing: -1.5px;
-            margin-bottom: 24px;
-            max-width: 800px;
-        }
-
-        .hero-title span {
-            font-family: var(--font-serif);
-            font-style: italic;
-            color: var(--accent-orange);
-            font-weight: 400;
-        }
-
-        .subtitle {
-            font-size: 16px;
-            color: var(--text-muted);
-            text-align: center;
-            margin-bottom: 40px;
-            line-height: 1.5;
-        }
+        .btn-secondary:hover { background: var(--hover-bg); }
 
         /* --- DOWNLOAD SECTION --- */
-        .download-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            width: 100%;
-            max-width: 700px;
-            margin-bottom: 24px;
+        .download-section { padding: 60px 0; background: var(--bg-soft); }
+        .section-title { 
+            font-size: 36px; font-weight: 500; text-align: center; 
+            margin-bottom: 12px; color: var(--text-main);
+        }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 16px; }
+
+        .os-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 32px; }
+        .os-tab { 
+            padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; 
+            cursor: pointer; background: transparent; border: 1px solid transparent; 
+            color: var(--text-muted); transition: 0.2s;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .os-tab:hover { color: var(--text-main); }
+        .os-tab.active { 
+            background: var(--bg-card); border-color: var(--border-color); 
+            color: var(--text-main); box-shadow: 0 2px 8px rgba(0,0,0,0.03); 
         }
 
-        .download-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            text-decoration: none;
-            color: inherit;
+        .download-card-container {
+            background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-color);
+            padding: 40px; max-width: 800px; margin: 0 auto;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+        }
+        .download-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .download-card-header h3 { font-size: 24px; font-weight: 500; color: var(--text-main); }
+        .version-badge { 
+            background: #F5ECD3; color: #6B5D3F; 
+            padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; 
+        }
+        
+        .download-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+        .dl-btn { 
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 24px; border-radius: 12px; border: 1px solid var(--border-color);
+            transition: 0.2s; background: var(--bg-card); text-align: center;
+        }
+        .dl-btn:hover { 
+            border-color: var(--accent-orange); background: var(--bg-body); 
+            transform: translateY(-2px); box-shadow: 0 4px 12px rgba(192, 90, 62, 0.1);
+        }
+        .dl-btn .icon-wrapper { margin-bottom: 12px; color: var(--text-main); }
+        .dl-btn .name { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: var(--text-main); }
+        .dl-btn .size { font-size: 12px; color: var(--text-light); }
+
+        /* --- PRODUCT FAMILY --- */
+        .products-section { padding: 80px 0; background: var(--bg-body); }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .product-card { 
+            border: 1px solid var(--border-color); border-radius: 12px; padding: 32px;
+            transition: 0.2s; background: var(--bg-card);
+        }
+        .product-card:hover { 
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04); 
+            border-color: var(--text-light); transform: translateY(-2px);
+        }
+        .product-card .icon-wrapper { margin-bottom: 16px; color: var(--accent-orange); }
+        .product-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text-main); }
+        .product-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+        .product-link { 
+            font-size: 14px; font-weight: 600; color: var(--accent-orange); 
+            display: flex; align-items: center; gap: 4px; 
+        }
+        .product-link:hover { text-decoration: underline; }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials-section { padding: 80px 0; background: var(--bg-soft); }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .t-card { 
+            background: var(--bg-card); padding: 24px; 
+            border-radius: 12px; border: 1px solid var(--border-color); 
+        }
+        .t-text { 
+            font-size: 14px; color: var(--text-main); 
+            margin-bottom: 16px; font-style: italic; 
+        }
+        .t-author { font-size: 13px; font-weight: 600; color: var(--text-main); }
+        .t-role { font-size: 12px; color: var(--text-muted); }
+
+        /* --- FAQ --- */
+        .faq-section { padding: 80px 0; background: var(--bg-body); }
+        .faq-item { border-bottom: 1px solid var(--border-color); padding: 24px 0; }
+        .faq-item summary { 
+            font-size: 16px; font-weight: 600; cursor: pointer; 
+            list-style: none; display: flex; justify-content: space-between; 
+            align-items: center; color: var(--text-main);
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { 
+            content: '+'; font-size: 20px; color: var(--accent-orange); 
+            font-weight: 300;
+        }
+        .faq-item[open] summary::after { content: '-'; }
+        .faq-item p { margin-top: 12px; font-size: 15px; color: var(--text-muted); }
+
+        /* --- FOOTER --- */
+        footer { 
+            border-top: 1px solid var(--border-color); padding: 40px 0; 
+            text-align: center; font-size: 14px; color: var(--text-muted); 
+            background: var(--bg-body);
         }
 
-        .download-card:hover {
-            border-color: #d0c8bc;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            transform: translateY(-2px);
-        }
-
-        .icon-box {
-            width: 32px;
-            height: 32px;
-            background-color: var(--bg-sidebar);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-
-        .download-card h3 {
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 4px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .download-card h3 span {
-            color: var(--text-muted);
-            font-size: 16px;
-        }
-
-        .download-card p {
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        /* Main CTA Download Button */
-        .main-download-btn {
-            background-color: var(--text-main);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 14px 32px;
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: background 0.2s;
-            margin-bottom: 12px;
-            text-decoration: none;
-        }
-
-        .main-download-btn:hover {
-            background-color: #1a1816;
-        }
-
-        .security-note {
-            font-size: 11px;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 24px;
-        }
-
-        /* Bottom Bar */
-        .bottom-bar {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background-color: #F5ECD3;
-            color: #6B5D3F;
-            font-size: 12px;
-            padding: 10px 24px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-top: 1px solid #E8DDBF;
-        }
-
-        /* Responsive */
+        /* --- RESPONSIVE --- */
         @media (max-width: 900px) {
-            .sidebar { display: none; }
-            .hero-title { font-size: 48px; }
-            .download-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 40px; }
+            .grid-3, .testimonial-grid, .download-options { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .download-card-container { padding: 24px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <div class="logo-area">
-            <span class="logo-icon">≡</span> Eden ai
-        </div>
-        
-        <button class="new-conversation-btn">
-            <span>✎ New conversation</span>
-            <span style="font-size: 11px;">⌘ K</span>
-        </button>
-
-        <div class="recent-section">
-            <div class="recent-title">Recent</div>
-            <!-- Points to the backend download route -->
-            <a href="/download" class="recent-item">💬 Download for Windows</a>
-            <div class="recent-item">💬 What is Eden ai?</div>
-            <div class="recent-item">💬 System requirements</div>
-            <div class="recent-item">💬 Installation guide</div>
-        </div>
-    </div>
-
-    <!-- Main Content -->
-    <div class="main-content">
-        
-        <!-- Top Header -->
-        <div class="top-bar">
-            <div class="model-selector">
-                ✨ Eden-1.0-pro <span>⌄</span>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container nav-content">
+            <div class="logo-area">
+                <!-- Star SVG Icon -->
+                <svg class="svg-icon logo-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Eden ai
             </div>
-            <div class="top-right-actions">
-                <div class="api-key-status">
-                    <div class="status-dot"></div> Servers Online
-                </div>
-                <a href="#" class="setup-btn">↗ Support</a>
+            <div class="nav-links">
+                <a href="#download">Download</a>
+                <a href="#products">Products</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#faq">FAQ</a>
             </div>
+            <a href="#download" class="nav-cta">Get Started</a>
         </div>
+    </nav>
 
-        <!-- Center Hero Section -->
-        <div class="hero-container">
-            <div class="badge">✨ A QUIETER WAY TO THINK</div>
-            
-            <h1 class="hero-title">
-                A clear space<br>
-                for your next <span>thought.</span>
-            </h1>
-            
-            <p class="subtitle">
-                Eden ai is now available as a native desktop app.<br>
-                Experience local processing, faster speeds, and offline capabilities.
-            </p>
-
-            <!-- Download Section -->
-            <!-- These links hit the Express backend routes (/download/64x, etc.) -->
-            <div class="download-grid">
-                <!-- Windows 64x -->
-                <a href="/download/64x" class="download-card">
-                    <div class="icon-box">🪟</div>
-                    <div>
-                        <h3>Windows 64x <span>↓</span></h3>
-                        <p>Recommended for modern PCs</p>
-                    </div>
-                </a>
-
-                <!-- Windows 32x -->
-                <a href="/download/32x" class="download-card">
-                    <div class="icon-box">🪟</div>
-                    <div>
-                        <h3>Windows 32x <span>↓</span></h3>
-                        <p>For older hardware</p>
-                    </div>
-                </a>
-
-                <!-- Windows ARM 86x -->
-                <a href="/download/86x" class="download-card">
-                    <div class="icon-box">⚡</div>
-                    <div>
-                        <h3>Windows 86x <span>↓</span></h3>
-                        <p>Optimized for ARM chips</p>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Main CTA (Hits the default /download route) -->
-            <a href="/download" class="main-download-btn">
-                ⬇ Download for Windows
+    <!-- HERO SECTION -->
+    <header class="hero container">
+        <div class="hero-badge">
+            <svg class="svg-icon" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"></path></svg>
+            The Agentic Workspace
+        </div>
+        <h1>A clear space for<br>your next <span>thought.</span></h1>
+        <p>Eden ai is a native desktop application built for speed, privacy, and focus. Experience local processing with zero cloud overhead.</p>
+        <div class="hero-actions">
+            <a href="#download" class="btn-primary">
+                <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download for Windows
             </a>
+            <a href="#products" class="btn-secondary">Explore Features</a>
+        </div>
+    </header>
 
-            <div class="security-note">
-                🛡️ Your data stays on your device. No API key required for desktop app.
+    <!-- DOWNLOAD SECTION -->
+    <section id="download" class="download-section">
+        <div class="container">
+            <h2 class="section-title">Download Eden ai</h2>
+            <p class="section-subtitle">Choose the version that fits your operating system.</p>
+
+            <!-- OS Tabs -->
+            <div class="os-tabs">
+                <button class="os-tab active">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 5.5l8-1.3v7.3H3zM12 4l9-1.5v9H12zM3 12.5h8v7.3l-8-1.3zM12 12.5h9v9l-9-1.5z"></path></svg>
+                    Windows
+                </button>
+                <button class="os-tab">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M16.365 21.43c-.835.6-1.67.9-2.51.9-.86 0-1.71-.3-2.54-.9-1.7-1.23-3.03-3.15-3.98-5.76C5.86 12.8 5.5 10.64 5.5 8.6c0-2.1.5-3.88 1.5-5.34C8.13 1.69 9.42.87 10.9.87c.78 0 1.65.22 2.6.66.95.44 1.6.66 1.94.66.32 0 .9-.2 1.75-.6 1-.46 1.92-.68 2.75-.68 1.95 0 3.4.86 4.37 2.57-1.75 1.05-2.62 2.5-2.62 4.35 0 1.6.6 2.94 1.8 4.02.56.5 1.18.9 1.87 1.17-.3 1.2-.8 2.33-1.5 3.4-.97 1.5-1.95 2.9-2.94 4.2zM13.77.1c0 1.07-.4 2.08-1.2 3.03-.9 1.1-2.1 1.7-3.47 1.7-.1 0-.2 0-.3-.03-.02-.1-.03-.2-.03-.3 0-1.1.45-2.2 1.3-3.2C10.9.35 12 .0 13.3 0c.15 0 .3 0 .46.03z"></path></svg>
+                    macOS
+                </button>
+                <button class="os-tab">
+                    <svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    Linux
+                </button>
             </div>
 
+            <!-- Download Card -->
+            <div class="download-card-container">
+                <div class="download-card-header">
+                    <h3>Eden ai for Windows</h3>
+                    <span class="version-badge">v1.0.4 Beta</span>
+                </div>
+                <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 14px;">Requires Windows 10 or later. Supports 64-bit, 32-bit, and ARM architectures.</p>
+                
+                <div class="download-options">
+                    <!-- Primary Link (64x) -->
+                    <a href="/download/64x" class="dl-btn">
+                        <div class="icon-wrapper">
+                            <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><path d="M3 5.5l8-1.3v7.3H3zM12 4l9-1.5v9H12zM3 12.5h8v7.3l-8-1.3zM12 12.5h9v9l-9-1.5z"></path></svg>
+                        </div>
+                        <span class="name">Windows 64x</span>
+                        <span class="size">Recommended • ~45 MB</span>
+                    </a>
+                    <!-- Secondary Link (32x) -->
+                    <a href="/download/32x" class="dl-btn">
+                        <div class="icon-wrapper">
+                            <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><path d="M3 5.5l8-1.3v7.3H3zM12 4l9-1.5v9H12zM3 12.5h8v7.3l-8-1.3zM12 12.5h9v9l-9-1.5z"></path></svg>
+                        </div>
+                        <span class="name">Windows 32x</span>
+                        <span class="size">Legacy • ~42 MB</span>
+                    </a>
+                    <!-- Secondary Link (86x) -->
+                    <a href="/download/86x" class="dl-btn">
+                        <div class="icon-wrapper">
+                            <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <span class="name">Windows 86x</span>
+                        <span class="size">ARM • ~40 MB</span>
+                    </a>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <!-- Bottom Notification Bar -->
-        <div class="bottom-bar">
-            <span>💻</span> <strong>Desktop App:</strong> Version 1.0.4 is now available. Includes offline mode and local context window.
-            <span style="margin-left: auto; cursor: pointer;">✕</span>
+    <!-- PRODUCT FAMILY SECTION -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Your way, everywhere.</h2>
+            <p class="section-subtitle" style="margin-bottom: 48px;">A product family that covers different scenarios, so everyone can find a way that suits them.</p>
+            
+            <div class="grid-3">
+                <div class="product-card">
+                    <div class="icon-wrapper">
+                        <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    </div>
+                    <h3>Desktop App</h3>
+                    <p>The full agentic workspace with local processing and offline capabilities.</p>
+                    <a href="#download" class="product-link">Download now →</a>
+                </div>
+                <div class="product-card">
+                    <div class="icon-wrapper">
+                        <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    </div>
+                    <h3>Mobile Command</h3>
+                    <p>Manage your agents on the go. Full oversight from your phone.</p>
+                    <a href="#" class="product-link">Coming soon →</a>
+                </div>
+                <div class="product-card">
+                    <div class="icon-wrapper">
+                        <svg class="svg-icon" style="width: 28px; height: 28px;" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                    </div>
+                    <h3>CLI & SDK</h3>
+                    <p>Build directly in your terminal. Integrate Eden's power into your own workflow.</p>
+                    <a href="#" class="product-link">View docs →</a>
+                </div>
+            </div>
         </div>
+    </section>
 
-    </div>
+    <!-- TESTIMONIALS -->
+    <section id="reviews" class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What people are building.</h2>
+            <p class="section-subtitle" style="margin-bottom: 48px;">Real tasks and feedback from users around the world.</p>
 
+            <div class="testimonial-grid">
+                <div class="t-card">
+                    <p class="t-text">"I switched from other tools to Eden ai. The local processing and repo understanding are rock solid."</p>
+                    <div class="t-author">@Bishal N.</div>
+                    <div class="t-role">Growth Marketer</div>
+                </div>
+                <div class="t-card">
+                    <p class="t-text">"Eden handles specs, tests, and refactoring perfectly. The architectural clarity is unmatched."</p>
+                    <div class="t-author">@Charly W.</div>
+                    <div class="t-role">Developer Advocate</div>
+                </div>
+                <div class="t-card">
+                    <p class="t-text">"As a heavy user, I can confidently say this app runs exceptionally well. The context awareness is next level."</p>
+                    <div class="t-author">@Narsing A.</div>
+                    <div class="t-role">Senior Consultant</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="faq-section">
+        <div class="container" style="max-width: 800px;">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 32px;">Frequently Asked Questions</h2>
+            
+            <details class="faq-item">
+                <summary>How do I install Eden ai?</summary>
+                <p>Select your Windows architecture from the download section above. Once the <code>.exe</code> file is downloaded, run the installer and follow the on-screen instructions.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Is Eden ai really private?</summary>
+                <p>Yes. Eden ai runs locally on your machine. It does not require an API key or a cloud connection for core functionality, ensuring your data stays with you.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Which version should I download?</summary>
+                <p>If you are on a modern PC (bought in the last 5-8 years), choose <strong>64x</strong>. If you have an older machine, choose <strong>32x</strong>. If you are on a Snapdragon/ARM laptop, choose <strong>86x</strong>.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Is there a macOS version?</summary>
+                <p>Eden ai is currently in Beta for Windows only. macOS and Linux versions are in development and will be released in a future update.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Eden ai. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 12px; color: var(--text-light);">Built for quiet thinkers.</p>
+        </div>
+    </footer>
+
+    <!-- MINIMAL JS FOR OS TABS -->
+    <script>
+        document.querySelectorAll('.os-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.os-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const os = tab.innerText.trim();
+                const header = document.querySelector('.download-card-header h3');
+                const dlBtns = document.querySelectorAll('.dl-btn');
+                
+                if(os.includes('macOS')) {
+                    header.innerText = 'Eden ai for macOS (Coming Soon)';
+                    dlBtns.forEach(btn => { btn.style.opacity = '0.4'; btn.style.pointerEvents = 'none'; });
+                } else if (os.includes('Linux')) {
+                    header.innerText = 'Eden ai for Linux (Coming Soon)';
+                    dlBtns.forEach(btn => { btn.style.opacity = '0.4'; btn.style.pointerEvents = 'none'; });
+                } else {
+                    header.innerText = 'Eden ai for Windows';
+                    dlBtns.forEach(btn => { btn.style.opacity = '1'; btn.style.pointerEvents = 'auto'; });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
