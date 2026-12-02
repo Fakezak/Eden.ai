@@ -1,10 +1,12 @@
 const express = require('express');
 const path = require('path');
 const app = express();
-const PORT = process.env.PORT || 3000;
 
-// Serve static files (HTML, CSS, JS) from the 'public' folder
+// Serve static files from the 'public' folder
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Serve files from the 'downloads' folder directly
+app.use('/downloads', express.static(path.join(__dirname, 'downloads')));
 
 // Route to handle the main download button (Defaults to 64x)
 app.get('/download', (req, res) => {
@@ -13,7 +15,7 @@ app.get('/download', (req, res) => {
         if (err) {
             console.error("Error downloading file:", err);
             if (!res.headersSent) {
-                res.status(404).send("File not found. Please ensure the .exe is in the downloads folder.");
+                res.status(404).send("File not found.");
             }
         }
     });
@@ -21,9 +23,7 @@ app.get('/download', (req, res) => {
 
 // Route for specific architecture downloads
 app.get('/download/:arch', (req, res) => {
-    const arch = req.params.arch; // e.g., '64x', '32x', '86x'
-    
-    // Validate the architecture to prevent directory traversal
+    const arch = req.params.arch;
     const allowedArchs = ['64x', '32x', '86x'];
     if (!allowedArchs.includes(arch)) {
         return res.status(400).send("Invalid architecture requested.");
@@ -32,23 +32,28 @@ app.get('/download/:arch', (req, res) => {
     const fileName = `eden-${arch}.exe`;
     const filePath = path.join(__dirname, 'downloads', fileName);
 
-    // res.download triggers the browser to download the file
     res.download(filePath, fileName, (err) => {
         if (err) {
             console.error(`Error downloading ${fileName}:`, err);
             if (!res.headersSent) {
-                res.status(404).send(`File ${fileName} not found on server.`);
+                res.status(404).send(`File ${fileName} not found.`);
             }
         }
     });
 });
 
-// Fallback to index.html for any other routes (SPA behavior)
+// Catch-all: serve index.html for any other route
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Start the server
-app.listen(PORT, () => {
-    console.log(`🚀 eden.ai server running on http://localhost:${PORT}`);
-});
+// Export for Vercel (CRITICAL for deployment)
+module.exports = app;
+
+// For local development only
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`🚀 Eden ai server running on http://localhost:${PORT}`);
+    });
+}
